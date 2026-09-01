@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "/home/cyp/rag-knowledge-base/backend/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "/home/cyp/rag-knowledge-base/backend"
+  ],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "warning"
+  }
+}

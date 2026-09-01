@@ -1,4 +1,7 @@
 import asyncio
+
+from app.db import models #noqa:F401 让autogenerate 能扫到所有ORM模型
+
 from logging.config import fileConfig
 
 from sqlalchemy import pool

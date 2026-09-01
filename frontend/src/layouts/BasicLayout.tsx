@@ -9,31 +9,37 @@ const menuItems = [
     {
         key: '/documents',
         icon: <FileTextOutlined />,
-        label:'文档管理',
-        disabled: true,
+        label: <Link to="/documents">文档管理</Link>,
     },
     {
-
-    key: '/chat',
-    icon: <MessageOutlined />,
-    label:'知识问答',
-    disabled: true,
+        key: '/chat',
+        icon: <MessageOutlined />,
+        label: '知识问答',
+        disabled: true,
     },
 ]
 
-export function BasicLayout(){
+// 辅助函数：/documents/xxx 也保持"文档管理"菜单高亮
+function resolveSelectedKey(pathname: string): string {
+    if (pathname.startsWith('/documents')) return '/documents'
+    if (pathname.startsWith('/chat')) return '/chat'
+    return '/'
+}
+
+export function BasicLayout() {
     const location = useLocation()
+    const selectedKey = resolveSelectedKey(location.pathname)
 
     return (
-        <Layout style={{minHeight:'100vh'}}>
+        <Layout style={{ minHeight: '100vh' }}>
             <Sider breakpoint="lg" collapsedWidth={64}>
                 <div
                     style={{
-                        color:'#fff',
-                        fontWeight:600,
-                        textAlign:'center',
-                        padding:'16px 0',
-                        fontSize:16,
+                        color: '#fff',
+                        fontWeight: 600,
+                        textAlign: 'center',
+                        padding: '16px 0',
+                        fontSize: 16,
                     }}
                 >
                     RAG知识库
@@ -41,16 +47,16 @@ export function BasicLayout(){
                 <Menu
                     theme="dark"
                     mode="inline"
-                    selectedKeys={[location.pathname]}
+                    selectedKeys={[selectedKey]}
                     items={menuItems}
                 />
             </Sider>
             <Layout>
-                <Header style={{background:'#fff',paddingLeft:24,fontSize:16}}>
+                <Header style={{ background: '#fff', paddingLeft: 24, fontSize: 16 }}>
                     企业级RAG知识库
                 </Header>
-                <Content style={{margin:24}}>
-                    <Outlet/>
+                <Content style={{ margin: 24 }}>
+                    <Outlet />
                 </Content>
             </Layout>
         </Layout>
