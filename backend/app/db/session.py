@@ -1,4 +1,7 @@
-"""异步数据库 engine 和 session 工厂"""
+"""异步数据库 engine / session 工厂。
+
+事务边界放在 service 层；repository 不负责 commit。
+"""
 
 from collections.abc import AsyncIterator
 
@@ -25,6 +28,6 @@ AsyncSessionLocal: async_sessionmaker[AsyncSession] = async_sessionmaker(
 
 
 async def get_session() -> AsyncIterator[AsyncSession]:
-    """FastAPI 依赖：提供请求级 AsyncSession"""
+    """FastAPI 依赖：提供请求级 AsyncSession。"""
     async with AsyncSessionLocal() as session:
         yield session

@@ -1,3 +1,9 @@
+"""Embedding 客户端：DashScope 走 OpenAI 兼容协议。
+
+DashScope text-embedding-v3 单批最多 10 条，超过会 400；这里在 batch_size 上做约束，
+真正的分批由 pipeline 负责，embedder 只暴露统一接口。
+"""
+
 from langchain_core.embeddings import Embeddings
 from langchain_openai import OpenAIEmbeddings
 
@@ -13,7 +19,7 @@ def get_embeddings() -> Embeddings:
         return _embeddings
 
     if not settings.embedding_api_key:
-        raise ConfigurationError("Embedding API key 未配置，请在.env设置EMBEDDING_API_KEY")
+        raise ConfigurationError("Embedding API key 未配置，请在 .env 设置 EMBEDDING_API_KEY")
 
     _embeddings = OpenAIEmbeddings(
         model=settings.embedding_model,

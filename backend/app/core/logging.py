@@ -1,4 +1,4 @@
-"""统一日志配置：所有模块通过get_logger(__name__)获取logger"""
+"""统一日志配置：所有模块通过 get_logger(__name__) 获取 logger。"""
 
 import logging
 import sys
@@ -12,7 +12,7 @@ _configured = False
 
 
 def configure_logging() -> None:
-    """在应用启动时调用一次;幂等。"""
+    """在应用启动时调用一次；幂等。"""
     global _configured
     if _configured:
         return
@@ -25,6 +25,7 @@ def configure_logging() -> None:
     root.addHandler(handler)
     root.setLevel(settings.log_level.upper())
 
+    # uvicorn 自带的两个 logger 让它们走根 handler，避免重复输出
     for noisy in ("uvicorn", "uvicorn.error", "uvicorn.access"):
         logging.getLogger(noisy).handlers.clear()
         logging.getLogger(noisy).propagate = True

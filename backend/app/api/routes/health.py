@@ -1,4 +1,4 @@
-"""健康检查接口：验证后端、数据库、COS连通性"""
+"""健康检查接口：验证后端、数据库、COS 连通性。"""
 
 from typing import Literal
 
@@ -15,6 +15,8 @@ logger = get_logger(__name__)
 
 router = APIRouter(prefix="/health", tags=["health"])
 
+# 用 Literal 而非裸 str，让 openapi schema 携带枚举值，前端 openapi-typescript
+# 才能生成精确的字面量联合类型
 HealthStatusValue = Literal["ok", "error", "not_configured"]
 
 
@@ -23,7 +25,6 @@ class HealthStatus(BaseModel):
     detail: str | None = None
 
 
-# 定义三个端点
 @router.get("", response_model=HealthStatus, operation_id="healthApp")
 async def health() -> HealthStatus:
     return HealthStatus(status="ok")
@@ -31,6 +32,7 @@ async def health() -> HealthStatus:
 
 @router.get("/db", response_model=HealthStatus, operation_id="healthDb")
 async def health_db(session: DbSession) -> HealthStatus:
+    """跑一句 SELECT 1 验证 DB 连通性。"""
     try:
         result = await session.execute(text("SELECT 1"))
         result.scalar_one()
@@ -42,6 +44,7 @@ async def health_db(session: DbSession) -> HealthStatus:
 
 @router.get("/cos", response_model=HealthStatus, operation_id="healthCos")
 async def health_cos() -> HealthStatus:
+    """检查 COS 连通性；未配置时返回 not_configured 而非 500。"""
     if not settings.cos_configured:
         return HealthStatus(status="not_configured", detail="COS 凭据未在 .env 中配置")
 

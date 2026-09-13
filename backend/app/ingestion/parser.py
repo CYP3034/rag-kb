@@ -1,3 +1,10 @@
+"""文档解析：把原始字节流交给 Docling，输出 LangChain Document 列表。
+
+Docling 是同步阻塞调用，统一用 asyncio.to_thread 包装。
+当前实现"全文为一篇 Document"的最简版本：page_no/section_path 留 None，
+后续章节按需扩展按页拆分与标题层级抽取。
+"""
+
 import asyncio
 import io
 
@@ -21,7 +28,7 @@ _converter: DocumentConverter | None = None
 
 
 def _get_converter() -> DocumentConverter:
-    """单例:DocumentConverter 内部会加载模型,初始化较重。"""
+    """单例：DocumentConverter 内部会加载模型，初始化较重。"""
     global _converter
     if _converter is None:
         _converter = DocumentConverter()
@@ -35,12 +42,12 @@ def _convert_sync(filename: str, content: bytes) -> str:
 
 
 async def parse(filename: str, content: bytes) -> list[Document]:
-    """解析并转成LangChain Document 列表"""
+    """解析并转成 LangChain Document 列表。"""
     try:
         markdown = await asyncio.to_thread(_convert_sync, filename, content)
     except Exception as exc:
         logger.exception("docling parse failed: %s", filename)
-        raise DocumentParseError(f"Docling 解析失败:{exc}") from exc
+        raise DocumentParseError(f"Docling 解析失败：{exc}") from exc
 
     if not markdown.strip():
         raise DocumentParseError("解析结果为空，文档可能损坏或不受支持")
