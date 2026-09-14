@@ -40,7 +40,14 @@ RUN curl -fsSL http://www.xunsearch.com/scws/down/scws-1.2.3.tar.bz2 -o /tmp/scw
     && make install
 
 # zhparser：把 SCWS 包装成 PostgreSQL parser 扩展
-RUN git clone --depth 1 https://github.com/amutu/zhparser.git /tmp/zhparser \
+#
+# 不用 git clone：国内服务器直连 github.com 不通，git 会挂很久才报 exit 128。
+# 改用 curl 下 tarball，并走 gh-proxy 加速 —— curl -f 连不上会立即失败，
+# 不会像 git 那样一直等。
+RUN curl -fsSL https://gh-proxy.com/https://github.com/amutu/zhparser/archive/refs/heads/master.tar.gz \
+        -o /tmp/zhparser.tar.gz \
+    && mkdir -p /tmp/zhparser \
+    && tar -xzf /tmp/zhparser.tar.gz -C /tmp/zhparser --strip-components=1 \
     && cd /tmp/zhparser \
     && make \
     && make install
