@@ -10,6 +10,15 @@ ARG PG_MAJOR=16
 FROM postgres:${PG_MAJOR}-bookworm AS builder
 
 ARG PG_MAJOR
+
+# 容器解析出的外网地址常是 IPv6（如 deb.debian.org → 2a04:4e42:...），
+# 而多数云主机没有 IPv6 出口 —— 连过去不会失败，只会一直挂着，表现为
+# 构建"卡死"而非报错。让 getaddrinfo 优先返回 IPv4，apt / curl / git 全受益。
+# （排查依据：容器内 `getent hosts deb.debian.org` 只回 IPv6，
+#   而直连 IPv4 地址是通的。）
+RUN echo 'precedence ::ffff:0:0/96  100' >> /etc/gai.conf \
+    && echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
