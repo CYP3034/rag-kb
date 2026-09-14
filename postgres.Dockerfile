@@ -42,9 +42,12 @@ RUN curl -fsSL http://www.xunsearch.com/scws/down/scws-1.2.3.tar.bz2 -o /tmp/scw
 # zhparser：把 SCWS 包装成 PostgreSQL parser 扩展
 #
 # 不用 git clone：国内服务器直连 github.com 不通，git 会挂很久才报 exit 128。
-# 改用 curl 下 tarball，并走 gh-proxy 加速 —— curl -f 连不上会立即失败，
-# 不会像 git 那样一直等。
-RUN curl -fsSL https://gh-proxy.com/https://github.com/amutu/zhparser/archive/refs/heads/master.tar.gz \
+# 改用 curl 下 tarball 并走加速站 —— curl -f 连不上会立即失败，不会像 git 那样干等。
+#
+# 加速站选 ghfast.top：实测 gh-proxy.com 返回 403、ghproxy.net 下载会被截断，
+# 只有 ghfast.top 返回完整可解压的 tar.gz。这类站点时效性差，将来若失效，
+# 换一个能返回合法 tar.gz 的即可（校验方法：curl 下来的文件要能 tar -tzf 通过）。
+RUN curl -fsSL https://ghfast.top/https://github.com/amutu/zhparser/archive/refs/heads/master.tar.gz \
         -o /tmp/zhparser.tar.gz \
     && mkdir -p /tmp/zhparser \
     && tar -xzf /tmp/zhparser.tar.gz -C /tmp/zhparser --strip-components=1 \
