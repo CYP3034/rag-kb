@@ -143,6 +143,9 @@ export function DocumentsPage() {
     {
       title: '文档名',
       dataIndex: 'name',
+      // 必须给宽度：其他列都写死了 width，这一列不写就会被挤成 "员..."。
+      // 管理员视角还多一个 180px 的「操作」列，更容易把这一列压没。
+      width: 240,
       ellipsis: true,
       render: (name: string, record) => <Link to={`/documents/${record.id}`}>{name}</Link>,
     },
@@ -291,6 +294,8 @@ export function DocumentsPage() {
         loading={listQuery.isLoading}
         columns={columns}
         dataSource={listQuery.data?.items ?? []}
+        // 所有列宽加起来约 1340px；屏幕不够宽时横向滚动，而不是把列压扁
+        scroll={{ x: 1400 }}
         pagination={{
           current: page,
           pageSize,
