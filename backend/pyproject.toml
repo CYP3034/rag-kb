@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "RAG 知识库后端"
+description = "RAG 智能知识库后端服务"
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.18.4",

@@ -118,3 +118,8 @@ celerybeat.pid
 
 # Alembic 本地配置（如有）
 alembic.ini.local
+
+# ===== 个人资料（不提交）=====
+PROJECT_HANDOVER.md
+docs/面试全解手册.md
+docs/_archive/

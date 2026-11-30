@@ -276,7 +276,7 @@ class DocumentService:
             raise ValidationError("文件内容与现有版本一致，无需重新索引")
 
         # 把新文件覆盖到同一个 object key：reindex 失败时 worker 不动版本号，
-        # 但 COS 已经是新内容——这是教学项目可接受的取舍（避免引入文件版本表）
+        # 但 COS 已经是新内容——这里接受短暂的不一致（避免引入文件版本表）
         new_object_key = await self.file_service.upload(
             content=content,
             file_hash=new_hash,
