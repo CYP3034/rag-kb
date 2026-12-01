@@ -213,4 +213,9 @@ rag-kb/
 
 ## License
 
-MIT
+本项目采用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)。
+
+- **允许**：个人学习、研究、实验与非商业项目使用
+- **禁止**：任何商业用途；如需商业授权，请联系作者
+
+完整条款见 [LICENSE](LICENSE)。
